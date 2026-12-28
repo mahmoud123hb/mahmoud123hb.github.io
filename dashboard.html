@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard — Mahmoud Adel</title>
+<style>/* Direction 01 — dark editorial engineering portfolio.
+   Palette: obsidian #101113, charcoal #191B1F, warm white #F1F0EB, muted #92949A,
+   signal orange #FF7043 (accents only), border #303238. */
+
+:root {
+  --bg: #101113;
+  --panel: #191B1F;
+  --panel-2: #1E2126;
+  --text: #F1F0EB;
+  --muted: #92949A;
+  --accent: #FF7043;
+  --line: #303238;
+  --line-soft: #23252A;
+  --max: 1180px;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --display: "Space Grotesk", "Inter", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 100; background: var(--accent); color: #101113; padding: 10px 14px; }
+
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+/* ---------- nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(16, 17, 19, .88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 20px; }
+.brand {
+  font-family: var(--display); font-weight: 700; font-size: 15px;
+  letter-spacing: .16em; color: var(--text);
+}
+.brand-dot { color: var(--accent); }
+.nav-links { display: flex; gap: 30px; }
+.nav-links a {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted);
+}
+.nav-links a:hover { color: var(--text); }
+.avail {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+}
+.avail:hover { color: var(--text); border-color: #45474d; }
+.pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(255,112,67,.6); animation: pulse 2.6s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,112,67,.5); } 70% { box-shadow: 0 0 0 7px rgba(255,112,67,0); } 100% { box-shadow: 0 0 0 0 rgba(255,112,67,0); } }
+
+/* ---------- engineering index strip ---------- */
+.index-strip {
+  border-bottom: 1px solid var(--line);
+  background: #0D0E10;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  color: #7C7E84;
+}
+.index-inner { display: flex; gap: 34px; padding: 9px 28px; flex-wrap: wrap; }
+.index-inner em { color: var(--accent); font-style: normal; margin-right: 8px; }
+
+/* ---------- hero ---------- */
+.hero { padding: 84px 0 0; }
+.hero-grid { display: grid; grid-template-columns: 1.85fr 1fr; gap: 56px; align-items: center; }
+.eyebrow {
+  margin: 0 0 22px; font-family: var(--mono); font-size: 11.5px;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--accent);
+}
+h1 {
+  margin: 0 0 24px;
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(2.3rem, 5.4vw, 4.15rem); line-height: 1.04; letter-spacing: -.035em;
+}
+.lede { margin: 0 0 34px; color: var(--muted); font-size: 1.06rem; max-width: 52ch; font-weight: 300; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 22px; border-radius: 4px; border: 1px solid var(--accent);
+  background: var(--accent); color: #14100E;
+  font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 500;
+  transition: transform .18s ease, background .18s ease;
+}
+.btn:hover { color: #14100E; transform: translateY(-1px); }
+.btn .arw { font-size: 13px; }
+.btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--text); color: var(--text); }
+
+/* hero art */
+.hero-art { position: relative; }
+.art-frame {
+  position: relative; aspect-ratio: 1 / 1.02;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--panel);
+  overflow: hidden;
+}
+.art-layer { position: absolute; border: 1px solid var(--line); }
+.art-back { inset: 16% -8% -10% 22%; background: linear-gradient(160deg, #1B1E23, #131519); }
+.art-mid { inset: 8% 18% 26% 8%; background: #17191E; }
+.art-lines { position: absolute; inset: 14% 14% 26% 14%; width: 72%; height: 60%; opacity: .9; }
+.art-code {
+  position: absolute; left: 9%; top: 15%; margin: 0;
+  font-family: var(--mono); font-size: 10.5px; line-height: 1.75; color: #C9C7C0;
+  background: rgba(16,17,19,.72); border: 1px solid var(--line-soft); border-radius: 4px; padding: 10px 12px;
+  white-space: pre;
+}
+.c-key { color: #8FA9C9; } .c-str { color: #A8C0A0; } .c-num { color: var(--accent); }
+.art-tag {
+  position: absolute; font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
+  color: #B9B7B1; background: rgba(25,27,31,.92); border: 1px solid var(--line); border-radius: 3px;
+  padding: 5px 8px; display: flex; gap: 7px; align-items: baseline;
+}
+.art-tag b { color: var(--accent); font-weight: 500; letter-spacing: .04em; text-transform: none; }
+.tag-a { right: 6%; top: 40%; }
+.tag-b { left: 6%; bottom: 22%; }
+.tag-c { right: 12%; bottom: 9%; }
+.art-caret {
+  position: absolute; right: 8%; top: 12%; color: var(--accent);
+  font-family: var(--mono); font-size: 14px; animation: blink 1.1s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* facts */
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 64px; border-top: 1px solid var(--line); }
+.fact { padding: 22px 0 26px; border-right: 1px solid var(--line); padding-right: 24px; }
+.fact:last-child { border-right: 0; }
+.fact .num { display: block; font-family: var(--mono); font-size: 1.6rem; color: var(--text); letter-spacing: -.02em; }
+.fact .lab { display: block; margin-top: 4px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- sections ---------- */
+.section { padding: 96px 0; border-top: 1px solid var(--line); }
+.section.alt { background: #0D0E10; }
+.sec-head { margin-bottom: 44px; max-width: 720px; }
+.sec-num {
+  display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .18em;
+  color: var(--accent); margin-bottom: 14px;
+}
+h2 {
+  margin: 0 0 10px; font-family: var(--display); font-weight: 600;
+  font-size: clamp(1.65rem, 3vw, 2.35rem); letter-spacing: -.025em; line-height: 1.15;
+}
+.sec-note { margin: 0; color: var(--muted); font-size: 15px; }
+.sub-head { display: flex; align-items: baseline; justify-content: space-between; margin: 72px 0 22px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.sub-head h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 1.02rem; letter-spacing: -.01em; }
+.sub-count { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .1em; }
+
+/* ---------- project cards ---------- */
+.feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.card {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  padding: 26px 26px 24px;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.card:hover { border-color: #44464C; transform: translateY(-2px); }
+.card.wide { grid-column: span 2; }
+.card-top { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; margin-bottom: 18px; }
+.cat { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.status { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #6E7076; }
+.card h3 {
+  margin: 0 0 12px; font-family: var(--display); font-weight: 600;
+  font-size: 1.5rem; letter-spacing: -.02em;
+}
+.card.wide h3 { font-size: clamp(1.7rem, 2.6vw, 2.15rem); }
+.card .problem { margin: 0 0 10px; color: #C9C7C0; font-size: 15.5px; }
+.card .solution { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+.tech { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 0 0 18px; padding: 0; }
+.tech li {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em;
+  color: #B9B7B1; border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px;
+}
+.card-links { margin-top: auto; display: flex; gap: 18px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; }
+.card-links a { color: var(--text); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.card-links a:hover { color: var(--accent); border-color: var(--accent); }
+.card-links .muted { color: #6E7076; border: 0; }
+.card-shot { margin: -26px -26px 22px; border-bottom: 1px solid var(--line); overflow: hidden; border-radius: 5px 5px 0 0; }
+.card-shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; filter: saturate(.92); }
+
+.web-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.web-grid .card { padding: 22px 22px 20px; }
+.web-grid .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.web-grid .card .solution { font-size: 14px; margin-bottom: 14px; }
+.web-grid .card-shot { margin: -22px -22px 18px; }
+.web-grid .card-shot img { aspect-ratio: 16 / 10; }
+
+.tool-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; }
+.tool-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 18px;
+  padding: 16px 0; border-bottom: 1px solid var(--line-soft);
+}
+.tool-row:hover .tool-title { color: var(--accent); }
+.tool-main { min-width: 0; }
+.tool-title { font-family: var(--display); font-weight: 500; font-size: 1rem; transition: color .16s ease; }
+.tool-desc { color: var(--muted); font-size: 13.5px; margin: 3px 0 0; }
+.tool-go { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: #6E7076; white-space: nowrap; }
+.tool-row:hover .tool-go { color: var(--accent); }
+
+/* ---------- about ---------- */
+.about-grid { display: grid; grid-template-columns: .8fr 1.6fr; gap: 56px; }
+.prose { color: #C9C7C0; font-size: 1.06rem; font-weight: 300; margin: 0; max-width: 68ch; }
+
+/* ---------- capabilities ---------- */
+.cap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 34px 40px; }
+.cap-block h4 {
+  margin: 0 0 14px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--muted); font-weight: 500;
+  border-bottom: 1px solid var(--line); padding-bottom: 10px;
+}
+.cap-block ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cap-block li { font-size: 14.5px; color: #D6D4CE; display: flex; gap: 9px; align-items: baseline; }
+.cap-block li::before { content: "—"; color: var(--accent); font-family: var(--mono); font-size: 11px; }
+
+/* ---------- beyond ---------- */
+.beyond-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.beyond-card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 24px; }
+.beyond-card .sub { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.beyond-card h3 { margin: 12px 0 10px; font-family: var(--display); font-weight: 600; font-size: 1.2rem; }
+.beyond-card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+/* ---------- timeline ---------- */
+.timeline { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.tl-item { display: grid; grid-template-columns: 200px 1fr; gap: 34px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.tl-when { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--muted); }
+.tl-kind { display: inline-block; margin-bottom: 10px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.tl-body h3 { margin: 0 0 4px; font-family: var(--display); font-weight: 600; font-size: 1.15rem; }
+.tl-org { margin: 0 0 10px; color: #C9C7C0; font-size: 14.5px; }
+.tl-desc { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 62ch; }
+
+/* ---------- contact ---------- */
+.contact h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+.contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.contact-link {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .08em;
+  border: 1px solid var(--line); border-radius: 4px; padding: 12px 18px; color: var(--text);
+  transition: border-color .18s ease, color .18s ease;
+}
+.contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- footer ---------- */
+.footer { border-top: 1px solid var(--line); padding: 28px 0; }
+.footer-inner { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #6E7076; }
+.footer-inner a { color: #6E7076; }
+.footer-inner a:hover { color: var(--accent); }
+.sep { color: #34363B; }
+.empty { color: var(--muted); font-size: 14px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-art { max-width: 420px; }
+  .web-grid { grid-template-columns: repeat(2, 1fr); }
+  .beyond-grid { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; gap: 26px; }
+  .tl-item { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 20px; }
+  .nav-links { display: none; }
+  .nav-inner { height: 58px; }
+  .index-inner { gap: 18px; font-size: 10px; padding: 8px 20px; }
+  .index-inner span:nth-child(2) { display: none; }
+  .hero { padding-top: 52px; }
+  h1 { font-size: clamp(2rem, 9vw, 2.7rem); }
+  .facts { grid-template-columns: 1fr; margin-top: 40px; }
+  .fact { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .fact:last-child { border-bottom: 0; }
+  .section { padding: 64px 0; }
+  .feature-grid, .web-grid, .tool-list { grid-template-columns: 1fr; }
+  .card.wide { grid-column: span 1; }
+  .card h3, .card.wide h3 { font-size: 1.3rem; }
+  .sub-head { margin-top: 52px; }
+  .hero-art { max-width: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* Dashboard styles */
+body.dash { background: #f6f7f9; color: #16191f; font-size: 16px; }
+
+.dash-wrap { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+.dash-header {
+  background: #fff; border-bottom: 1px solid #e3e6ea; position: sticky; top: 0; z-index: 5;
+}
+.dash-header-inner { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+.dash-header-actions { display: flex; align-items: center; gap: 14px; }
+.dash-link { font-size: 14px; color: #2563eb; }
+
+#login-view { padding: 64px 20px; }
+.login-card { max-width: 400px; margin: 0 auto; }
+
+.dash-card {
+  background: #fff; border: 1px solid #e3e6ea; border-radius: 12px;
+  padding: 22px; margin: 20px 0;
+}
+.dash-card h1 { font-size: 1.35rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+.dash-card h2 { font-size: 1.05rem; margin: 0 0 16px; letter-spacing: -0.01em; }
+.dash-muted { color: #5d6775; font-size: 14px; margin: 0 0 20px; }
+
+.dash-btn {
+  appearance: none; border: 1px solid #1d4ed8; background: #1d4ed8; color: #fff;
+  border-radius: 8px; padding: 10px 16px; font-size: 14.5px; font-weight: 600;
+  cursor: pointer; font-family: inherit;
+}
+.dash-btn:hover { background: #1e40af; }
+.dash-btn.ghost { background: #fff; color: #1d4ed8; border-color: #c7d2fe; }
+.dash-btn.ghost:hover { background: #eef2ff; }
+.dash-btn.danger { background: #fff; color: #b42318; border-color: #fecdca; }
+.dash-btn.danger:hover { background: #fef3f2; }
+.dash-btn:disabled { opacity: .55; cursor: default; }
+
+label { display: block; font-size: 13px; font-weight: 600; color: #384152; margin-bottom: 14px; }
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], textarea, select {
+  display: block; width: 100%; margin-top: 6px; padding: 9px 11px;
+  border: 1px solid #d4d9e0; border-radius: 8px; font: inherit; font-size: 14.5px;
+  color: #16191f; background: #fff;
+}
+textarea { min-height: 88px; resize: vertical; }
+input:focus, textarea:focus, select:focus { outline: 2px solid #bfd3ff; border-color: #7ba2f5; }
+
+.grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.grid-form .full { grid-column: 1 / -1; }
+.grid-form label.check { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.grid-form label.check input { width: auto; margin: 0; }
+
+.form-actions { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.dash-msg { font-size: 13.5px; color: #15803d; }
+.dash-msg.err { color: #b42318; }
+
+.tabs { display: flex; gap: 6px; margin: 24px 0 4px; flex-wrap: wrap; }
+.tab {
+  border: 1px solid #e3e6ea; background: #fff; color: #384152;
+  padding: 8px 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer;
+}
+.tab.is-active { background: #16191f; color: #fff; border-color: #16191f; }
+
+.panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.panel-head h2 { margin: 0; }
+
+.list { display: grid; gap: 8px; margin-top: 12px; }
+.row {
+  display: flex; align-items: center; gap: 12px; justify-content: space-between;
+  border: 1px solid #e8ebef; border-radius: 10px; padding: 10px 12px; background: #fbfcfd;
+}
+.row-main { min-width: 0; }
+.row-title { font-weight: 600; font-size: 14.5px; }
+.row-sub { color: #5d6775; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-actions { display: flex; gap: 8px; flex: none; }
+.row-actions .dash-btn { padding: 6px 11px; font-size: 13px; }
+.row.is-hidden .row-title { opacity: .5; }
+
+.dash-note { color: #5d6775; font-size: 13px; margin: 6px 0 60px; }
+
+@media (max-width: 640px) {
+  .grid-form { grid-template-columns: 1fr; }
+  .row { flex-direction: column; align-items: stretch; }
+  .row-actions { justify-content: flex-end; }
+}
+</style>
+</head>
+<body class="dash">
+
+<header class="dash-header">
+  <div class="dash-wrap dash-header-inner">
+    <strong>Portfolio dashboard</strong>
+    <div class="dash-header-actions">
+      <a href="index.html" target="_blank" rel="noopener" class="dash-link">View site ↗</a>
+      <button type="button" class="dash-btn ghost" id="signout" hidden>Sign out</button>
+    </div>
+  </div>
+</header>
+
+<section class="dash-wrap" id="login-view">
+  <div class="dash-card login-card">
+    <h1>Sign in</h1>
+    <p class="dash-muted">Only you can edit the site. Sign in with the email and password for this dashboard.</p>
+    <form id="login-form">
+      <label>Email
+        <input type="email" id="email" name="email" autocomplete="username" required>
+      </label>
+      <label>Password
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button class="dash-btn" type="submit" id="login-submit">Sign in</button>
+      <p class="dash-msg" id="login-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="dash-wrap" id="editor-view" hidden>
+  <nav class="tabs" id="tabs">
+    <button type="button" class="tab is-active" data-tab="profile">Profile</button>
+    <button type="button" class="tab" data-tab="projects">Projects</button>
+    <button type="button" class="tab" data-tab="skills">Skills</button>
+    <button type="button" class="tab" data-tab="timeline">Experience</button>
+    <button type="button" class="tab" data-tab="beyond">Beyond code</button>
+  </nav>
+
+  <div class="panel" id="panel-profile">
+    <div class="dash-card">
+      <h2>Profile</h2>
+      <form id="profile-form" class="grid-form"></form>
+      <div class="form-actions">
+        <button class="dash-btn" type="submit" form="profile-form">Save profile</button>
+        <span class="dash-msg" id="profile-msg" role="status"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-projects" hidden>
+    <div class="dash-card">
+      <div class="panel-head">
+        <h2>Projects</h2>
+        <button type="button" class="dash-btn ghost" id="add-projects">Add project</button>
+      </div>
+      <div class="list" id="list-projects"></div>
+    </div>
+    <div class="dash-card" id="form-projects-card" hidden>
+      <h2 id="form-projects-title">Edit project</h2>
+      <form id="form-projects" class="grid-form"></form>
+      <div class="form-actions">
+        <button class="dash-btn" type="submit" form="form-projects">Save</button>
+        <button type="button" class="dash-btn ghost" id="cancel-projects">Cancel</button>
+        <span class="dash-msg" id="msg-projects" role="status"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-skills" hidden>
+    <div class="dash-card">
+      <div class="panel-head">
+        <h2>Skills</h2>
+        <button type="button" class="dash-btn ghost" id="add-skills">Add skill</button>
+      </div>
+      <div class="list" id="list-skills"></div>
+    </div>
+    <div class="dash-card" id="form-skills-card" hidden>
+      <h2 id="form-skills-title">Edit skill</h2>
+      <form id="form-skills" class="grid-form"></form>
+      <div class="form-actions">
+        <button class="dash-btn" type="submit" form="form-skills">Save</button>
+        <button type="button" class="dash-btn ghost" id="cancel-skills">Cancel</button>
+        <span class="dash-msg" id="msg-skills" role="status"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-timeline" hidden>
+    <div class="dash-card">
+      <div class="panel-head">
+        <h2>Experience &amp; education</h2>
+        <button type="button" class="dash-btn ghost" id="add-timeline">Add entry</button>
+      </div>
+      <div class="list" id="list-timeline"></div>
+    </div>
+    <div class="dash-card" id="form-timeline-card" hidden>
+      <h2 id="form-timeline-title">Edit entry</h2>
+      <form id="form-timeline" class="grid-form"></form>
+      <div class="form-actions">
+        <button class="dash-btn" type="submit" form="form-timeline">Save</button>
+        <button type="button" class="dash-btn ghost" id="cancel-timeline">Cancel</button>
+        <span class="dash-msg" id="msg-timeline" role="status"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-beyond" hidden>
+    <div class="dash-card">
+      <div class="panel-head">
+        <h2>Beyond code</h2>
+        <button type="button" class="dash-btn ghost" id="add-beyond">Add item</button>
+      </div>
+      <div class="list" id="list-beyond"></div>
+    </div>
+    <div class="dash-card" id="form-beyond-card" hidden>
+      <h2 id="form-beyond-title">Edit item</h2>
+      <form id="form-beyond" class="grid-form"></form>
+      <div class="form-actions">
+        <button class="dash-btn" type="submit" form="form-beyond">Save</button>
+        <button type="button" class="dash-btn ghost" id="cancel-beyond">Cancel</button>
+        <span class="dash-msg" id="msg-beyond" role="status"></span>
+      </div>
+    </div>
+  </div>
+
+  <p class="dash-note">Changes save straight to the database and show on the site the next time it loads.</p>
+</section>
+
+<script>/* Supabase project credentials (public anon key — safe to ship, protected by row level security). */
+window.SUPABASE_CONFIG = {
+  url: "https://bfbvonmjyidclfhbfahi.supabase.co",
+  anonKey: "sb_publishable_DPm_oY1cYaDgfuF2LbTzLA_DpOfy1KU"
+};
+</script>
+<script>/* Minimal Supabase client: auth (password) + REST over fetch. No dependencies. */
+(function (global) {
+  var CFG = global.SUPABASE_CONFIG || {};
+  var BASE = (CFG.url || '').replace(/\/+$/, '');
+  var KEY = CFG.anonKey || '';
+  var STORE = 'ma_portfolio_session_v1';
+
+  function getSession() {
+    try { return JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { return null; }
+  }
+  function setSession(s) {
+    if (s) localStorage.setItem(STORE, JSON.stringify(s));
+    else localStorage.removeItem(STORE);
+  }
+  function baseHeaders(token) {
+    var h = { apikey: KEY, 'Content-Type': 'application/json' };
+    if (token) h.Authorization = 'Bearer ' + token;
+    return h;
+  }
+  async function parse(res) {
+    var text = await res.text();
+    var data = null;
+    try { data = text ? JSON.parse(text) : null; } catch (e) { data = { raw: text }; }
+    if (!res.ok) {
+      var msg = (data && (data.error_description || data.msg || data.message || data.hint || data.error)) || ('HTTP ' + res.status);
+      if (data && data.code) msg += ' (' + data.code + ')';
+      throw new Error(msg);
+    }
+    return data;
+  }
+
+  async function authPost(path, body) {
+    var res = await fetch(BASE + '/auth/v1/' + path, {
+      method: 'POST',
+      headers: baseHeaders(),
+      body: body ? JSON.stringify(body) : undefined
+    });
+    var data = await parse(res);
+    if (data && data.access_token) {
+      data.expires_at = Math.floor(Date.now() / 1000) + (data.expires_in || 3600);
+      setSession(data);
+    }
+    return data;
+  }
+
+  async function accessToken() {
+    var s = getSession();
+    if (!s) return null;
+    if (s.expires_at && Date.now() / 1000 > s.expires_at - 90) {
+      try {
+        await authPost('token?grant_type=refresh_token', { refresh_token: s.refresh_token });
+        s = getSession();
+      } catch (e) { setSession(null); return null; }
+    }
+    return s ? s.access_token : null;
+  }
+
+  async function rest(table, opts) {
+    opts = opts || {};
+    var authed = !!opts.auth;
+    var token = authed ? await accessToken() : KEY;
+    if (authed && !token) throw new Error('Not signed in');
+    var url = BASE + '/rest/v1/' + table + (opts.query ? '?' + opts.query : '');
+    var headers = baseHeaders(token);
+    if (opts.prefer) headers.Prefer = opts.prefer;
+    var res = await fetch(url, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    });
+    return parse(res);
+  }
+
+  var SB = {
+    ready: function () { return !!(BASE && KEY); },
+    signIn: async function (email, password) {
+      await authPost('token?grant_type=password', { email: email, password: password });
+      return getSession();
+    },
+    signOut: async function () {
+      var t = await accessToken();
+      try { if (t) await authPost('logout', null); } catch (e) { /* token may already be gone */ }
+      setSession(null);
+    },
+    session: getSession,
+    signedIn: function () { var s = getSession(); return !!(s && s.access_token); },
+    userEmail: function () { var s = getSession(); return s && s.user ? s.user.email : null; },
+    select: function (table, query) { return rest(table, { query: query, auth: false }); },
+    adminSelect: function (table, query) { return rest(table, { query: query, auth: true }); },
+    insert: function (table, row) { return rest(table, { method: 'POST', body: row, prefer: 'return=representation', auth: true }); },
+    update: function (table, id, patch) {
+      return rest(table, { method: 'PATCH', query: 'id=eq.' + encodeURIComponent(id), body: patch, prefer: 'return=representation', auth: true });
+    },
+    upsert: function (table, row) {
+      return rest(table, { method: 'POST', body: row, prefer: 'resolution=merge-duplicates,return=representation', auth: true });
+    },
+    remove: function (table, id) {
+      return rest(table, { method: 'DELETE', query: 'id=eq.' + encodeURIComponent(id), prefer: 'return=minimal', auth: true });
+    }
+  };
+
+  global.SB = SB;
+})(window);
+</script>
+<script>/* Dashboard: sign in, then edit profile / projects / skills / experience / beyond. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  var PROFILE_FIELDS = [
+    ['full_name', 'Full name', 'text', ''],
+    ['headline', 'Headline', 'text', ''],
+    ['location', 'Location', 'text', ''],
+    ['email', 'Email', 'email', ''],
+    ['github_url', 'GitHub URL', 'text', ''],
+    ['linkedin_url', 'LinkedIn URL', 'text', ''],
+    ['avatar_url', 'Photo URL', 'text', 'full'],
+    ['hero_title', 'Hero title (English)', 'text', 'full'],
+    ['hero_subtitle', 'Hero subtitle (English)', 'textarea', 'full'],
+    ['bio', 'About paragraph (English)', 'textarea', 'full'],
+    ['availability', 'Availability line (English)', 'text', 'full'],
+    ['hero_title_ar', 'Hero title (Arabic)', 'text', 'full'],
+    ['hero_subtitle_ar', 'Hero subtitle (Arabic)', 'textarea', 'full'],
+    ['bio_ar', 'About paragraph (Arabic)', 'textarea', 'full'],
+    ['availability_ar', 'Availability line (Arabic)', 'text', 'full']
+  ];
+
+  var COLLECTIONS = {
+    projects: {
+      noun: 'project',
+      titleKey: 'title',
+      subKey: 'summary',
+      fields: [
+        ['title', 'Title', 'text', 'full', true],
+        ['category', 'Category (Web / Tool / Desktop · Product)', 'text', '', false],
+        ['summary', 'Short summary (English)', 'textarea', 'full'],
+        ['problem', 'Problem it solves (English)', 'textarea', 'full'],
+        ['tech', 'Tech (comma separated)', 'list', 'full'],
+        ['status', 'Status note (e.g. Coursework)', 'text', '', false],
+        ['live_url', 'Live URL', 'text', '', false],
+        ['repo_url', 'Code URL', 'text', '', false],
+        ['image_url', 'Screenshot URL', 'text', 'full'],
+        ['summary_ar', 'Short summary (Arabic)', 'textarea', 'full'],
+        ['sort', 'Order', 'number', '', false],
+        ['featured', 'Featured (top of page)', 'bool', '', false],
+        ['wide', 'Wide card', 'bool', '', false],
+        ['visible', 'Visible on site', 'bool', '', false]
+      ]
+    },
+    skills: {
+      noun: 'skill',
+      titleKey: 'name',
+      subKey: 'category',
+      fields: [
+        ['name', 'Name', 'text', '', true],
+        ['category', 'Category (Languages / Frontend / Tools …)', 'text', '', false],
+        ['sort', 'Order', 'number', '', false],
+        ['visible', 'Visible on site', 'bool', '', false]
+      ]
+    },
+    timeline: {
+      noun: 'entry',
+      titleKey: 'title',
+      subKey: 'org',
+      fields: [
+        ['title', 'Title', 'text', '', true],
+        ['kind', 'Kind (experience or education)', 'select', '', false],
+        ['org', 'Organisation', 'text', '', false],
+        ['period', 'Period (e.g. 2026 — present)', 'text', '', false],
+        ['description', 'Description (English)', 'textarea', 'full'],
+        ['title_ar', 'Title (Arabic)', 'text', '', false],
+        ['org_ar', 'Organisation (Arabic)', 'text', '', false],
+        ['description_ar', 'Description (Arabic)', 'textarea', 'full'],
+        ['sort', 'Order', 'number', '', false],
+        ['visible', 'Visible on site', 'bool', '', false]
+      ]
+    },
+    beyond: {
+      noun: 'item',
+      titleKey: 'title',
+      subKey: 'subtitle',
+      fields: [
+        ['title', 'Title', 'text', '', true],
+        ['subtitle', 'Subtitle (e.g. Community & media)', 'text', '', false],
+        ['description', 'Description (English)', 'textarea', 'full'],
+        ['title_ar', 'Title (Arabic)', 'text', '', false],
+        ['subtitle_ar', 'Subtitle (Arabic)', 'text', '', false],
+        ['description_ar', 'Description (Arabic)', 'textarea', 'full'],
+        ['sort', 'Order', 'number', '', false],
+        ['visible', 'Visible on site', 'bool', '', false]
+      ]
+    }
+  };
+
+  var TABS = ['profile', 'projects', 'skills', 'timeline', 'beyond'];
+  var state = { data: {} };
+
+  function msg(id, text, isErr) {
+    var n = $(id);
+    if (!n) return;
+    n.textContent = text || '';
+    n.className = 'dash-msg' + (isErr ? ' err' : '');
+  }
+
+  function fieldEl(name, label, type, cls, required, value) {
+    var wrap = document.createElement('label');
+    wrap.className = cls || '';
+    var input;
+    if (type === 'textarea') {
+      input = document.createElement('textarea');
+      input.value = value == null ? '' : value;
+      wrap.appendChild(document.createTextNode(label));
+    } else if (type === 'bool') {
+      wrap.className = 'check ' + (cls || '');
+      input = document.createElement('input');
+      input.type = 'checkbox';
+      input.checked = !!value;
+      wrap.appendChild(input);
+      wrap.appendChild(document.createTextNode(' ' + label));
+    } else if (type === 'select') {
+      input = document.createElement('select');
+      ['experience', 'education'].forEach(function (opt) {
+        var o = document.createElement('option');
+        o.value = opt;
+        o.textContent = opt;
+        input.appendChild(o);
+      });
+      if (value) input.value = value;
+      wrap.appendChild(document.createTextNode(label));
+    } else {
+      input = document.createElement('input');
+      input.type = type === 'number' ? 'number' : (type === 'email' ? 'email' : 'text');
+      input.value = value == null ? '' : value;
+      wrap.appendChild(document.createTextNode(label));
+    }
+    input.name = name;
+    if (required) input.required = true;
+    if (!wrap.contains(input)) wrap.appendChild(input);
+    return wrap;
+  }
+
+  function readForm(form, fields) {
+    var out = {};
+    fields.forEach(function (f) {
+      var key = f[0], type = f[2];
+      var input = form.elements[key];
+      if (!input) return;
+      if (type === 'bool') out[key] = !!input.checked;
+      else if (type === 'number') out[key] = input.value === '' ? 0 : parseInt(input.value, 10) || 0;
+      else if (type === 'list') {
+        out[key] = input.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+      } else out[key] = input.value;
+    });
+    return out;
+  }
+
+  function renderProfile() {
+    var form = $('profile-form');
+    form.textContent = '';
+    var p = state.data.profile || {};
+    PROFILE_FIELDS.forEach(function (f) {
+      form.appendChild(fieldEl(f[0], f[1], f[2], f[3], false, p[f[0]]));
+    });
+  }
+
+  function saveProfile(e) {
+    e.preventDefault();
+    var row = readForm($('profile-form'), PROFILE_FIELDS);
+    row.id = 1;
+    row.updated_at = new Date().toISOString();
+    msg('profile-msg', 'Saving…');
+    SB.upsert('profile', row).then(function () {
+      state.data.profile = row;
+      msg('profile-msg', 'Saved. The site shows this on the next load.');
+    }).catch(function (err) { msg('profile-msg', err.message, true); });
+  }
+
+  function renderList(name) {
+    var cfg = COLLECTIONS[name];
+    var list = $('list-' + name);
+    var rows = state.data[name] || [];
+    list.textContent = '';
+    rows.forEach(function (item) {
+      var row = document.createElement('div');
+      row.className = 'row' + (item.visible === false ? ' is-hidden' : '');
+      var main = document.createElement('div');
+      main.className = 'row-main';
+      var t = document.createElement('div');
+      t.className = 'row-title';
+      t.textContent = item[cfg.titleKey] || '(untitled)';
+      main.appendChild(t);
+      if (cfg.subKey && item[cfg.subKey]) {
+        var s = document.createElement('div');
+        s.className = 'row-sub';
+        s.textContent = String(item[cfg.subKey]).slice(0, 120);
+        main.appendChild(s);
+      }
+      row.appendChild(main);
+
+      var actions = document.createElement('div');
+      actions.className = 'row-actions';
+      var edit = document.createElement('button');
+      edit.type = 'button';
+      edit.className = 'dash-btn ghost';
+      edit.textContent = 'Edit';
+      edit.addEventListener('click', function () { openForm(name, item); });
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'dash-btn danger';
+      del.textContent = 'Delete';
+      del.addEventListener('click', function () {
+        if (!confirm('Delete "' + (item[cfg.titleKey] || cfg.noun) + '"? This cannot be undone.')) return;
+        SB.remove(name, item.id).then(function () {
+          state.data[name] = (state.data[name] || []).filter(function (x) { return x.id !== item.id; });
+          renderList(name);
+        }).catch(function (err) { alert('Delete failed: ' + err.message); });
+      });
+      actions.appendChild(edit);
+      actions.appendChild(del);
+      row.appendChild(actions);
+      list.appendChild(row);
+    });
+    if (!rows.length) {
+      var empty = document.createElement('p');
+      empty.className = 'dash-muted';
+      empty.textContent = 'Nothing here yet.';
+      list.appendChild(empty);
+    }
+  }
+
+  function openForm(name, item) {
+    var cfg = COLLECTIONS[name];
+    var form = $('form-' + name);
+    form.textContent = '';
+    form.dataset.id = item && item.id ? item.id : '';
+    var isNew = !(item && item.id);
+    $('form-' + name + '-card').hidden = false;
+    $('form-' + name + '-title').textContent = (isNew ? 'New ' : 'Edit ') + cfg.noun;
+    cfg.fields.forEach(function (f) {
+      var value;
+      if (item) value = item[f[0]];
+      else if (f[2] === 'bool') value = f[0] === 'visible';
+      else if (f[2] === 'number') value = (state.data[name] || []).length + 1;
+      else value = '';
+      if (f[2] === 'list' && Array.isArray(value)) value = value.join(', ');
+      form.appendChild(fieldEl(f[0], f[1], f[2], f[3], f[4], value));
+    });
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function closeForm(name) { $('form-' + name + '-card').hidden = true; }
+
+  function saveCollection(name) {
+    return function (e) {
+      e.preventDefault();
+      var cfg = COLLECTIONS[name];
+      var form = $('form-' + name);
+      var row = readForm(form, cfg.fields);
+      var id = form.dataset.id;
+      msg('msg-' + name, 'Saving…');
+      var p = id ? SB.update(name, id, row) : SB.insert(name, row);
+      p.then(function (res) {
+        var saved = res && res[0] ? res[0] : row;
+        if (id) {
+          state.data[name] = (state.data[name] || []).map(function (x) { return x.id === id ? saved : x; });
+        } else {
+          state.data[name] = (state.data[name] || []).concat([saved]);
+        }
+        state.data[name].sort(function (a, b) { return (a.sort || 0) - (b.sort || 0); });
+        renderList(name);
+        closeForm(name);
+        msg('msg-' + name, 'Saved.');
+      }).catch(function (err) { msg('msg-' + name, err.message, true); });
+    };
+  }
+
+  function loadAll() {
+    return Promise.all([
+      SB.adminSelect('profile', 'select=*&id=eq.1'),
+      SB.adminSelect('projects', 'select=*&order=sort.asc'),
+      SB.adminSelect('skills', 'select=*&order=sort.asc'),
+      SB.adminSelect('timeline', 'select=*&order=sort.asc'),
+      SB.adminSelect('beyond', 'select=*&order=sort.asc')
+    ]).then(function (res) {
+      state.data.profile = (res[0] && res[0][0]) || null;
+      state.data.projects = res[1] || [];
+      state.data.skills = res[2] || [];
+      state.data.timeline = res[3] || [];
+      state.data.beyond = res[4] || [];
+      renderProfile();
+      ['projects', 'skills', 'timeline', 'beyond'].forEach(renderList);
+    });
+  }
+
+  function showEditor() {
+    $('login-view').hidden = true;
+    $('editor-view').hidden = false;
+    $('signout').hidden = false;
+    loadAll().catch(function (err) { alert('Could not load content: ' + err.message); });
+  }
+
+  function showLogin() {
+    $('login-view').hidden = false;
+    $('editor-view').hidden = true;
+    $('signout').hidden = true;
+  }
+
+  function init() {
+    if (!SB.ready()) {
+      msg('login-msg', 'This dashboard is not connected to its database yet.', true);
+      return;
+    }
+    if (SB.signedIn()) showEditor(); else showLogin();
+
+    $('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      msg('login-msg', 'Signing in…');
+      var btn = $('login-submit');
+      btn.disabled = true;
+      SB.signIn($('email').value.trim(), $('password').value).then(function () {
+        msg('login-msg', '');
+        $('password').value = '';
+        showEditor();
+      }).catch(function (err) {
+        msg('login-msg', err.message, true);
+      }).then(function () { btn.disabled = false; });
+    });
+
+    $('signout').addEventListener('click', function () { SB.signOut().then(showLogin); });
+
+    document.querySelectorAll('.tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.tab').forEach(function (t) { t.classList.remove('is-active'); });
+        tab.classList.add('is-active');
+        TABS.forEach(function (p) { $('panel-' + p).hidden = p !== tab.dataset.tab; });
+      });
+    });
+
+    $('profile-form').addEventListener('submit', saveProfile);
+    ['projects', 'skills', 'timeline', 'beyond'].forEach(function (name) {
+      $('form-' + name).addEventListener('submit', saveCollection(name));
+      $('add-' + name).addEventListener('click', function () { openForm(name, null); });
+      $('cancel-' + name).addEventListener('click', function () { closeForm(name); });
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
