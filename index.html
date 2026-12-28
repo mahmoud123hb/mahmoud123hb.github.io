@@ -36,6 +36,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
@@ -646,7 +647,11 @@ window.SUPABASE_CONFIG = {
     if ($('hero-title')) $('hero-title').textContent = pick(p, 'hero_title');
     if ($('hero-sub')) $('hero-sub').textContent = pick(p, 'hero_subtitle');
     if ($('about-bio')) $('about-bio').textContent = pick(p, 'bio');
-    if ($('index-location')) $('index-location').textContent = p.location || '';
+    if ($('index-location')) {
+      var loc = p.location || '';
+      if (LANG === 'ar' && loc && !/[\u0600-\u06FF]/.test(loc)) loc = 'القاهرة، مصر';
+      $('index-location').textContent = loc;
+    }
     if ($('avail-text')) {
       var av = pick(p, 'availability');
       $('avail-text').textContent = LANG === 'ar' ? T.openToWork : (av ? 'Open to work' : T.openToWork);
