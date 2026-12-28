@@ -146,7 +146,7 @@ h1 {
 .tag-b { left: 6%; bottom: 22%; }
 .tag-c { right: 12%; bottom: 9%; }
 .art-caret {
-  position: absolute; right: 8%; top: 12%; color: var(--accent);
+  position: absolute; right: 13%; top: 9%; color: var(--accent);
   font-family: var(--mono); font-size: 14px; animation: blink 1.1s step-end infinite;
 }
 @keyframes blink { 50% { opacity: 0; } }
@@ -694,7 +694,6 @@ window.SUPABASE_CONFIG = {
     var actions = el('div', 'card-links');
     if (p.live_url) actions.appendChild(link(p.live_url, T.live + ' ↗'));
     if (p.repo_url) actions.appendChild(link(p.repo_url, T.code + ' ↗', 'muted'));
-    if (!p.live_url && !p.repo_url && p.status) actions.appendChild(el('span', 'muted', T.notPublic));
     if (actions.children.length) c.appendChild(actions);
     return c;
   }
